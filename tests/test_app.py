@@ -1,3 +1,4 @@
+import ast
 import datetime
 import json
 import os
@@ -29,6 +30,25 @@ def test_locales_same_keys():
     reference = keys["en"]
     for code, found in keys.items():
         assert found == reference, f"{code}: {found ^ reference}"
+
+
+def test_every_translate_key_exists():
+    tree = ast.parse((ROOT / "ProjectCreator.py").read_text(encoding="utf-8"))
+    used = {
+        node.args[0].value
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "translate_key"
+        and node.args
+        and isinstance(node.args[0], ast.Constant)
+        and isinstance(node.args[0].value, str)
+    }
+    assert used
+    codes = json.loads((LOCALES / "language_codes.json").read_text(encoding="utf-8"))
+    for code in codes.values():
+        defined = set(json.loads((LOCALES / f"{code}.json").read_text(encoding="utf-8")))
+        assert used <= defined, f"{code}: missing {sorted(used - defined)}"
 
 
 def test_settings_json_valid():
