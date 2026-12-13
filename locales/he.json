@@ -5,9 +5,9 @@
   "create_project": "!צור",
   "error_title": "שגיאה",
   "saving_settings_warning": "משהו השתבש בשמירת ההגדרות",
-  "provide_project_name": "הגדר את שם הפרויקט",
+  "define_project_name": "הגדר את שם הפרויקט",
   "folder": "תיקייה",
-  "already exists": "כבר קיימת",
+  "already_exists": "כבר קיימת",
   "new_project_label": "נוצר פרויקט חדש:",
   "success_title": "התהליך הסתיים",
   "success_message": "הפרויקט נוצר בהצלחה!"

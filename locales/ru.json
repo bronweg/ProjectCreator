@@ -5,9 +5,9 @@
   "create_project": "Создай",
   "error_title": "Ошибка",
   "saving_settings_warning": "Возникла проблема при сохранении настроек",
-  "provide_project_name": "Укажите имя проекта",
+  "define_project_name": "Укажите имя проекта",
   "folder": "папка",
-  "already exists": "уже существует",
+  "already_exists": "уже существует",
   "new_project_label": "Создан новый проект",
   "success_title": "Процесс завершен",
   "success_message": "Проект создан успешно!"
